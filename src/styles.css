@@ -1,0 +1,188 @@
+:root {
+  --font-sinhala-body: 'Atlas Chirani', 'Noto Serif Sinhala', 'Abhaya Libre', serif;
+  --font-sinhala-display: 'Atlas Chirani', 'Gemunu Libre', 'Abhaya Libre', serif;
+  --font-sinhala-admin: 'Noto Serif Sinhala', 'Abhaya Libre', serif;
+}
+
+@font-face {
+  font-family: 'Atlas Chirani';
+  src: url('/fonts/atlas-chirani.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sinhala-body);
+  background: #f7f8f4;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.98), rgba(247, 250, 244, 0.98) 66%),
+    #f7faf4;
+}
+
+.page-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.loader-illustration {
+  position: relative;
+  display: flex;
+  width: min(58vw, 260px);
+  height: min(48vh, 360px);
+  min-height: 220px;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-illustration::before {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(90, 125, 74, 0.28);
+  border-radius: 50%;
+  content: '';
+  animation: loader-orbit 12s linear infinite;
+}
+
+.loader-illustration img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(58, 72, 47, 0.12));
+  animation: loader-float 2.8s ease-in-out infinite;
+}
+
+.page-loader-title {
+  margin: 8px 0 0;
+  color: #2f5d1e;
+  font-family: var(--font-sinhala-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.page-loader-caption {
+  margin: 4px 0 14px;
+  color: #71806a;
+  font-size: 0.9rem;
+}
+
+.loader-progress {
+  width: min(74vw, 300px);
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #dce8d5;
+  border-radius: 999px;
+  background: #edf3e9;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #668c55, #2f5d1e);
+  transition: width 100ms linear;
+}
+
+.loader-progress-label {
+  margin: 6px 0 10px;
+  color: #2f5d1e;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.loader-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #dce8d5;
+  border-top-color: #3b6628;
+  border-radius: 50%;
+  animation: loader-spin 0.85s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes sway-left {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-3px) rotate(-1deg); }
+}
+
+@keyframes sway-right {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(3px) rotate(1deg); }
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  100% { transform: translate3d(30px, 110vh, 0) rotate(540deg); opacity: 0; }
+}
+
+@keyframes countdown-flip {
+  from {
+    opacity: 0.35;
+    transform: perspective(400px) rotateX(-75deg) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0) translateY(0);
+  }
+}
+
+.animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
+.animate-sway-left { animation: sway-left 7s ease-in-out infinite; }
+.animate-sway-right { animation: sway-right 7s ease-in-out infinite; }
+.animate-petal-fall { animation: petal-fall 12s linear infinite; }
+.animate-countdown-flip {
+  animation: countdown-flip 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-countdown-flip {
+    animation: none;
+  }
+
+  .loader-illustration::before,
+  .loader-illustration img,
+  .loader-spinner {
+    animation: none;
+  }
+}
